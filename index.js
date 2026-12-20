@@ -1143,6 +1143,168 @@ function addWandButton() {
     });
 }
 
+// ─── Testing branch tag ──────────────────────────────────────────────
+/*
+ * New things land on the "testing" branch first. When this copy was installed from
+ * that branch (by hand, or with the Starkit Hangar's alien switch), the settings
+ * header says so. On main nothing is shown, so this code can be merged as it is.
+ */
+function extensionFolder() {
+    try {
+        const parts = new URL(import.meta.url).pathname.split('/');
+        return decodeURIComponent(parts[parts.length - 2] || '');
+    } catch { return ''; }
+}
+
+async function installedBranch() {
+    const folder = extensionFolder();
+    if (!folder) return '';
+    const headers = SillyTavern.getContext().getRequestHeaders();
+    for (const global of [false, true]) {
+        try {
+            const r = await fetch('/api/extensions/version', { method: 'POST', headers, body: JSON.stringify({ extensionName: folder, global }) });
+            if (!r.ok) continue;
+            const data = await r.json();
+            return String(data?.currentBranchName || '');
+        } catch { /* try the other place */ }
+    }
+    return '';
+}
+
+async function showBranchTag() {
+    const branch = await installedBranch();
+    if (!/(^|\/)testing$/.test(branch)) return;
+    const title = $('#slb_settings > .inline-drawer > .inline-drawer-header > b').first();
+    if (!title.length || title.next('.slb-branch-tag').length) return;
+    title.after('<span class="slb-branch-tag" title="Installed from the testing branch. New things land here first, so it can break and updates often. Install from main for the stable version.">Testing</span>');
+}
+
+// ─── Starkit look ────────────────────────────────────────────────────
+/*
+ * Three looks, shared by every Starkit extension: Space Age (the default), Cosmic Arcade,
+ * and Classic, which follows your SillyTavern theme and is how this panel always looked.
+ * Starkit Lorebooks draws only its settings panel, so it has one choice of its own:
+ *   panelStyle  its settings panel
+ * It is saved in extensionSettings.starkit.ships.slb. The Starkit Hangar's choice is saved
+ * at the top of extensionSettings.starkit and sets every Starkit extension at once: it clears
+ * each extension's own choice, and a choice left unset here follows the Hangar.
+ * Cosmic Arcade is built on Space Age: both put the Space Age class on <body>, and Arcade
+ * adds its own class, which recolours and reshapes the Space Age rules.
+ * Every copy of the controls listens for "starkit:look" to stay in step.
+ */
+const STARKIT_ID = 'slb';
+const STARKIT_LOOKS = [
+    { key: 'panelStyle', cls: 'slb-space-age-panels', arcade: 'slb-arcade-panels', label: 'Settings panel', hint: 'These settings and the recall preview' },
+];
+const STARKIT_THEMES = [
+    { value: 'space-age', name: 'Space Age', note: "Retro '72 sunset stripes" },
+    { value: 'arcade', name: 'Cosmic Arcade', note: 'Neon, pixel type and scanlines' },
+    { value: 'classic', name: 'Classic', note: 'Follows your SillyTavern theme' },
+];
+
+function normalizeStarkitLook(value) {
+    return value === 'classic' || value === 'arcade' ? value : 'space-age';
+}
+
+function getStarkitLook(key) {
+    const all = SillyTavern.getContext().extensionSettings?.starkit ?? {};
+    const own = all.ships?.[STARKIT_ID] ?? {};
+    // Before there were two switches, "style" set both; the panels follow it until set on their own.
+    const value = own[key] ?? (key === 'panelStyle' ? (all.panelStyle ?? all.style) : all.style);
+    return normalizeStarkitLook(value);
+}
+
+function applyStarkitStyle() {
+    try {
+        for (const look of STARKIT_LOOKS) {
+            const value = getStarkitLook(look.key);
+            document.body.classList.toggle(look.cls, value !== 'classic');
+            document.body.classList.toggle(look.arcade, value === 'arcade');
+        }
+    } catch { /* keep the current look */ }
+}
+
+// The Hangar, or this extension's own controls, changed a look.
+document.addEventListener('starkit:look', applyStarkitStyle);
+
+function setStarkitLook(key, value) {
+    const c = SillyTavern.getContext();
+    const isObject = v => v && typeof v === 'object';
+    if (!isObject(c.extensionSettings.starkit)) c.extensionSettings.starkit = {};
+    const all = c.extensionSettings.starkit;
+    if (!isObject(all.ships)) all.ships = {};
+    if (!isObject(all.ships[STARKIT_ID])) all.ships[STARKIT_ID] = {};
+    all.ships[STARKIT_ID][key] = normalizeStarkitLook(value);
+    c.saveSettingsDebounced();
+    document.dispatchEvent(new CustomEvent('starkit:look'));
+}
+
+/** Three colour dots that preview a look. */
+function starkitSwatch(value) {
+    return `<span class="starkit-sw starkit-sw-${value}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+}
+
+/** The Look dropdown, ready to drop into the settings drawer. */
+function buildStarkitLookControls() {
+    const box = document.createElement('div');
+    box.className = 'starkit-look';
+    let openKey = null;
+    const paint = () => {
+        box.innerHTML = '<div class="starkit-look-title">Look <small>this extension only</small></div>' + STARKIT_LOOKS.map(look => {
+            const current = getStarkitLook(look.key);
+            const theme = STARKIT_THEMES.find(t => t.value === current);
+            const open = openKey === look.key;
+            const options = STARKIT_THEMES.map(t => `
+                <button type="button" role="option" class="starkit-dd-opt${t.value === current ? ' is-on' : ''}" data-key="${look.key}" data-value="${t.value}" aria-selected="${t.value === current}">
+                    ${starkitSwatch(t.value)}<span class="starkit-dd-text"><b>${t.name}</b><small>${t.note}</small></span><i class="fa-solid fa-check starkit-dd-check" aria-hidden="true"></i>
+                </button>`).join('');
+            return `<div class="starkit-look-row">
+                <div class="starkit-look-text"><span>${look.label}</span><small>${look.hint}</small></div>
+                <div class="starkit-dd${open ? ' is-open' : ''}">
+                    <button type="button" class="starkit-dd-btn" data-toggle="${look.key}" aria-haspopup="listbox" aria-expanded="${open}" aria-label="${look.label}: ${theme.name}">
+                        ${starkitSwatch(current)}<span class="starkit-dd-name">${theme.name}</span><i class="fa-solid fa-chevron-down starkit-dd-chev" aria-hidden="true"></i>
+                    </button>
+                    <div class="starkit-dd-menu" role="listbox" aria-label="${look.label}"${open ? '' : ' hidden'}>${options}</div>
+                </div>
+            </div>`;
+        }).join('');
+    };
+    box.addEventListener('click', event => {
+        const toggle = event.target.closest('.starkit-dd-btn');
+        if (toggle) {
+            openKey = openKey === toggle.dataset.toggle ? null : toggle.dataset.toggle;
+            paint();
+            box.querySelector('.starkit-dd.is-open .starkit-dd-opt.is-on')?.focus();
+            return;
+        }
+        const option = event.target.closest('.starkit-dd-opt');
+        if (option) {
+            openKey = null;
+            setStarkitLook(option.dataset.key, option.dataset.value);
+            box.querySelector(`.starkit-dd-btn[data-toggle="${option.dataset.key}"]`)?.focus();
+        }
+    });
+    box.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && openKey) {
+            // Close the menu, not SillyTavern's drawer.
+            event.stopPropagation();
+            const key = openKey;
+            openKey = null;
+            paint();
+            box.querySelector(`.starkit-dd-btn[data-toggle="${key}"]`)?.focus();
+        }
+    });
+    document.addEventListener('pointerdown', event => {
+        if (openKey && !box.contains(event.target)) {
+            openKey = null;
+            paint();
+        }
+    });
+    document.addEventListener('starkit:look', paint);
+    paint();
+    return box;
+}
+
 // ─── Start ───────────────────────────────────────────────────────────
 
 let eventsOk = true;
@@ -1152,6 +1314,9 @@ jQuery(async () => {
         getSettings();
         const html = await (await fetch(new URL('./settings.html', import.meta.url))).text();
         $('#extensions_settings2').append(html);
+        $('#slb_settings > .inline-drawer > .inline-drawer-content').append(buildStarkitLookControls());
+        applyStarkitStyle();
+        showBranchTag();
         bindUI();
         loadSettingsIntoUI();
         addWandButton();

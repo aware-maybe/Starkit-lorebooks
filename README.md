@@ -4,7 +4,11 @@
 https://github.com/aware-maybe/Starkit-lorebooks
 ```
 
-To install it, open Extensions in SillyTavern, choose "Install extension", and paste the link above. The settings show up under Extensions as **Starkit Lorebooks**. You can also open them from the magic wand menu next to the chat box. Pick "Chat lorebooks".
+To install it, open Extensions in SillyTavern, choose "Install extension", and paste the link above. The settings show up under Extensions as **Starkit Lorebooks**. You can also open them from the magic wand menu next to the chat box. Pick "Chat lorebooks". You can also install it from the Starkit Hangar (https://github.com/aware-maybe/Starkit-Hangar).
+
+⚠️ Install from the main branch. The testing branch is where I try new things first, so it may break and it updates a lot. Use it only if you're fine with an update notice almost every time you open SillyTavern. If you're on it, a "Testing" tag shows next to the name in the settings.
+
+**Look.** At the bottom of the settings you can pick how the panel looks, like every Starkit extension. "Space Age" has warm sunset stripes. "Cosmic Arcade" has neon colors and pixel letters. "Classic" follows your SillyTavern theme. The Starkit Hangar can set the look for every Starkit extension at once.
 
 ## 📚What it does
 
