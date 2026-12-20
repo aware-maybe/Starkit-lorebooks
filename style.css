@@ -24,8 +24,8 @@
 
 .starkit-lorebooks-settings .slb-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .starkit-lorebooks-settings .slb-buttons .menu_button { margin: 0; }
-.starkit-lorebooks-settings .slb-add-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
-.starkit-lorebooks-settings .slb-add-row .text_pole { flex: 1 1 auto; min-width: 0; margin: 0; }
+.starkit-lorebooks-settings .slb-add-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.starkit-lorebooks-settings .slb-add-row .text_pole { flex: 1 1 11em; min-width: 0; margin: 0; }
 .starkit-lorebooks-settings .slb-add-row .menu_button { flex: none; margin: 0; white-space: nowrap; }
 
 .starkit-lorebooks-settings .slb-grid {
@@ -50,11 +50,11 @@
     gap: 8px;
     padding: 2px 0;
 }
-.starkit-lorebooks-settings details.slb-folder > summary { cursor: pointer; list-style: none; }
+.starkit-lorebooks-settings details.slb-folder > summary { cursor: pointer; list-style: none; flex-wrap: wrap; }
 .starkit-lorebooks-settings details.slb-folder > summary::-webkit-details-marker { display: none; }
-.starkit-lorebooks-settings .slb-group-name { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.starkit-lorebooks-settings .slb-group-name { flex: 1 1 7em; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .starkit-lorebooks-settings .slb-count { display: inline; opacity: .75; }
-.starkit-lorebooks-settings .slb-folder-tools { display: flex; gap: 2px; }
+.starkit-lorebooks-settings .slb-folder-tools { display: flex; gap: 2px; margin-left: auto; }
 .starkit-lorebooks-settings .slb-folder-body { padding: 4px 0 2px; }
 .starkit-lorebooks-settings .slb-empty { padding: 2px 0 4px 22px; }
 
