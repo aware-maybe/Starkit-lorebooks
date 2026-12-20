@@ -1,0 +1,12 @@
+{
+    "display_name": "Starkit Lorebooks",
+    "loading_order": 55,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "aware-maybe",
+    "version": "1.0.0",
+    "homePage": "https://github.com/aware-maybe/Starkit-lorebooks",
+    "auto_update": true
+}
