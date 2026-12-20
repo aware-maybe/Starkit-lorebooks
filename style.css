@@ -1,0 +1,106 @@
+/* Starkit Lorebooks — follows your SillyTavern theme */
+
+.starkit-lorebooks-settings label { display: block; margin-top: 6px; }
+.starkit-lorebooks-settings label.checkbox_label { display: flex; margin-top: 4px; }
+.starkit-lorebooks-settings small { display: block; opacity: .8; margin: 2px 0; }
+.starkit-lorebooks-settings .slb-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.starkit-lorebooks-settings .slb-status { margin: 6px 0; font-size: .92em; opacity: .9; }
+.starkit-lorebooks-settings .slb-warn { color: var(--warning, #e0a030); display: inline; }
+
+.starkit-lorebooks-settings details.slb-section {
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .2));
+    border-radius: 8px;
+    padding: 4px 10px 8px;
+    margin: 8px 0;
+}
+.starkit-lorebooks-settings details.slb-section > summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: 4px 0;
+}
+.starkit-lorebooks-settings details.slb-subsection { margin-top: 8px; }
+.starkit-lorebooks-settings details.slb-subsection > summary { cursor: pointer; opacity: .9; }
+.starkit-lorebooks-settings .slb-subhead { font-weight: 700; margin-top: 10px; opacity: .9; }
+
+.starkit-lorebooks-settings .slb-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.starkit-lorebooks-settings .slb-buttons .menu_button { margin: 0; }
+.starkit-lorebooks-settings .slb-add-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+.starkit-lorebooks-settings .slb-add-row .text_pole { flex: 1 1 auto; min-width: 0; margin: 0; }
+.starkit-lorebooks-settings .slb-add-row .menu_button { flex: none; margin: 0; white-space: nowrap; }
+
+.starkit-lorebooks-settings .slb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 4px 10px;
+}
+.starkit-lorebooks-settings .slb-grid .text_pole { width: 100%; }
+
+/* lists of books */
+.starkit-lorebooks-settings .slb-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.starkit-lorebooks-settings .slb-group,
+.starkit-lorebooks-settings details.slb-folder {
+    border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .2));
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+.starkit-lorebooks-settings .slb-group-head,
+.starkit-lorebooks-settings details.slb-folder > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+}
+.starkit-lorebooks-settings details.slb-folder > summary { cursor: pointer; list-style: none; }
+.starkit-lorebooks-settings details.slb-folder > summary::-webkit-details-marker { display: none; }
+.starkit-lorebooks-settings .slb-group-name { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.starkit-lorebooks-settings .slb-count { display: inline; opacity: .75; }
+.starkit-lorebooks-settings .slb-folder-tools { display: flex; gap: 2px; }
+.starkit-lorebooks-settings .slb-folder-body { padding: 4px 0 2px; }
+.starkit-lorebooks-settings .slb-empty { padding: 2px 0 4px 22px; }
+
+.starkit-lorebooks-settings .slb-book {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0 3px 18px;
+    border-top: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .08));
+}
+.starkit-lorebooks-settings .slb-group > .slb-book:first-of-type,
+.starkit-lorebooks-settings .slb-folder-body > .slb-book:first-child { border-top: none; }
+.starkit-lorebooks-settings #slb_st_books .slb-book { padding-left: 0; }
+.starkit-lorebooks-settings .slb-book-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.starkit-lorebooks-settings .slb-book.slb-muted .slb-book-name { opacity: .5; text-decoration: line-through; }
+.starkit-lorebooks-settings .slb-book .slb-move { flex: 0 1 150px; width: auto; min-width: 90px; margin: 0; }
+.starkit-lorebooks-settings .slb-mute { flex: none; margin: 0; }
+
+.starkit-lorebooks-settings .menu_button.slb-icon { flex: none; margin: 0; padding: 3px 7px; min-width: 0; }
+.starkit-lorebooks-settings .menu_button.slb-mode { flex: none; margin: 0; padding: 2px 8px; font-size: .85em; white-space: nowrap; opacity: .8; }
+.starkit-lorebooks-settings .menu_button.slb-mode-smart { opacity: 1; border-color: var(--SmartThemeQuoteColor, #e18a24); }
+.starkit-lorebooks-settings .slb-danger { color: var(--warning, #e2412b); }
+
+.starkit-lorebooks-settings .slb-chip {
+    display: inline-block;
+    padding: 0 6px;
+    margin: 0 2px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: .75em;
+    opacity: .75;
+    white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+    .starkit-lorebooks-settings .slb-book,
+    .starkit-lorebooks-settings details.slb-folder > summary { min-height: 40px; }
+    .starkit-lorebooks-settings .menu_button.slb-icon { padding: 6px 10px; }
+}
+
+/* Preview popup */
+.slb-preview { text-align: left; }
+.slb-preview-table { width: 100%; border-collapse: collapse; }
+.slb-preview-table th, .slb-preview-table td {
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .15));
+    vertical-align: top;
+}
+.slb-preview-table tr.slb-picked td { background: rgba(127, 200, 127, .12); }

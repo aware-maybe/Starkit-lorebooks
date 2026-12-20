@@ -1,0 +1,135 @@
+<div id="slb_settings" class="starkit-lorebooks-settings">
+    <div class="inline-drawer">
+        <div class="inline-drawer-toggle inline-drawer-header">
+            <b>Starkit Lorebooks</b>
+            <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+        </div>
+        <div class="inline-drawer-content">
+
+            <div class="slb-row">
+                <label class="checkbox_label"><input type="checkbox" data-setting="enabled"> <span>Enabled</span></label>
+            </div>
+            <div id="slb_status" class="slb-status"></div>
+
+            <!-- ─── This chat ─── -->
+            <details id="slb_section_chat" class="slb-section" open>
+                <summary>This chat's lorebooks</summary>
+                <small>Lorebooks you attach here are used only in this chat. A branch of this chat keeps them.</small>
+                <div id="slb_chat" class="slb-list"></div>
+
+                <div id="slb_attach_row">
+                    <div class="slb-add-row">
+                        <select id="slb_attach_book" class="text_pole"></select>
+                        <button id="slb_attach_book_btn" class="menu_button" title="Attach this lorebook to this chat"><i class="fa-solid fa-plus"></i> Attach</button>
+                    </div>
+                    <div class="slb-add-row">
+                        <select id="slb_attach_folder" class="text_pole"></select>
+                        <button id="slb_attach_folder_btn" class="menu_button" title="Attach every lorebook in this folder, also ones you add to it later"><i class="fa-solid fa-folder-plus"></i> Attach folder</button>
+                    </div>
+                </div>
+
+                <div class="slb-subhead">Also connected by SillyTavern</div>
+                <small>The chat, character, global and persona lorebooks SillyTavern uses for this chat. Smart recall works on these too.</small>
+                <div id="slb_st_books" class="slb-list"></div>
+
+                <div class="slb-buttons">
+                    <button id="slb_preview" class="menu_button" title="Show which entries Smart recall would send right now, and why"><i class="fa-solid fa-magnifying-glass"></i> Preview recall</button>
+                    <button id="slb_refresh" class="menu_button" title="Read the lists again"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                </div>
+            </details>
+
+            <!-- ─── Folders ─── -->
+            <details class="slb-section">
+                <summary>Folders</summary>
+                <small>Sort all your lorebooks into folders. A book can be in one folder. Attach a whole folder to a chat with the <i class="fa-solid fa-link"></i> button.</small>
+                <div class="slb-add-row">
+                    <input id="slb_new_folder" class="text_pole" type="text" placeholder="New folder name">
+                    <button id="slb_new_folder_btn" class="menu_button"><i class="fa-solid fa-folder-plus"></i> New folder</button>
+                </div>
+                <input id="slb_folder_filter" class="text_pole" type="search" placeholder="Find a lorebook or folder…">
+                <div id="slb_folders" class="slb-list"></div>
+            </details>
+
+            <!-- ─── Smart recall ─── -->
+            <details class="slb-section">
+                <summary>Smart recall</summary>
+                <small>Smart recall scores every entry against the last few messages and sends the best ones. It looks at shared words, names (keys and other names), the entry's topic, its importance, and whether it was just in play. It needs no embeddings and sends no extra requests.</small>
+
+                <label>New lorebooks start as</label>
+                <select class="text_pole" data-setting="defaultMode">
+                    <option value="smart">Smart</option>
+                    <option value="keyword">Keyword (SillyTavern as usual)</option>
+                </select>
+                <small>You can switch any book with its Smart / Keyword button.</small>
+
+                <div class="slb-subhead">Use Smart recall for</div>
+                <label class="checkbox_label"><input type="checkbox" data-setting="smartSources.attached"> <span>Lorebooks attached here</span></label>
+                <label class="checkbox_label"><input type="checkbox" data-setting="smartSources.chat"> <span>The chat lorebook</span></label>
+                <label class="checkbox_label"><input type="checkbox" data-setting="smartSources.character"> <span>Character lorebooks</span></label>
+                <label class="checkbox_label"><input type="checkbox" data-setting="smartSources.global"> <span>Global lorebooks</span></label>
+                <label class="checkbox_label"><input type="checkbox" data-setting="smartSources.persona"> <span>The persona lorebook</span></label>
+                <small>Unticked ones work the normal SillyTavern way. Always-on entries, switched-off entries, vector entries and Memory Clusters memories are always left to SillyTavern.</small>
+
+                <div class="slb-subhead">How many</div>
+                <div class="slb-grid">
+                    <label>Entries per reply <input class="text_pole" type="number" min="0" max="100" data-setting="topK"></label>
+                    <label>Most from one book (0 = no limit) <input class="text_pole" type="number" min="0" max="100" data-setting="maxPerBook"></label>
+                    <label>Most words in all (0 = no limit) <input class="text_pole" type="number" min="0" step="50" data-setting="maxWords"></label>
+                    <label>Recent messages to search <input class="text_pole" type="number" min="1" max="50" data-setting="queryMessages"></label>
+                    <label>Least word overlap (0 to 1) <input class="text_pole" type="number" min="0" max="1" step="0.05" data-setting="minRelevance"></label>
+                    <label>Replies an entry stays in play <input class="text_pole" type="number" min="0" max="10" data-setting="continuityTurns"></label>
+                </div>
+                <small>An entry is only sent if one of its names comes up, or it shares enough words with the recent messages ("least word overlap").</small>
+                <label class="checkbox_label"><input type="checkbox" data-setting="keywordAlways"> <span>Always send entries whose key is named, even past the limit</span></label>
+
+                <div class="slb-subhead">How much each part counts</div>
+                <div class="slb-grid">
+                    <label>Shared words <input class="text_pole" type="number" min="0" max="3" step="0.1" data-setting="weights.relevance"></label>
+                    <label>Names <input class="text_pole" type="number" min="0" max="3" step="0.1" data-setting="weights.names"></label>
+                    <label>Topic in play <input class="text_pole" type="number" min="0" max="3" step="0.1" data-setting="weights.topic"></label>
+                    <label>Importance <input class="text_pole" type="number" min="0" max="3" step="0.1" data-setting="weights.importance"></label>
+                    <label>Just in play <input class="text_pole" type="number" min="0" max="3" step="0.1" data-setting="weights.continuity"></label>
+                </div>
+                <div class="slb-buttons">
+                    <button id="slb_reset_weights" class="menu_button"><i class="fa-solid fa-arrow-rotate-left"></i> Reset weights</button>
+                </div>
+            </details>
+
+            <!-- ─── Smart tags ─── -->
+            <details class="slb-section">
+                <summary>Smart tags (optional)</summary>
+                <small>Smart recall works on any lorebook. It works better with smart tags: a model reads each entry once and writes how important it is, its topic, other names for it, and search words. The tags are saved in the lorebook. An entry you change later gets new tags next time.</small>
+
+                <label>Tag model</label>
+                <select class="text_pole" data-setting="connectionSource">
+                    <option value="default">Main API (the one you chat with)</option>
+                    <option value="profile">Connection profile</option>
+                </select>
+                <div id="slb_profile_row">
+                    <label>Connection profile</label>
+                    <select id="slb_profile" class="text_pole"></select>
+                </div>
+                <label>Entries per request <input class="text_pole" type="number" min="1" max="40" data-setting="tagChunk"></label>
+
+                <div class="slb-buttons">
+                    <button id="slb_tag_chat" class="menu_button" title="Tag the entries of every Smart lorebook in this chat that don't have tags yet"><i class="fa-solid fa-tags"></i> Tag this chat's lorebooks</button>
+                    <button id="slb_tag_stop" class="menu_button"><i class="fa-solid fa-stop"></i> Stop</button>
+                </div>
+                <div id="slb_tag_status" class="slb-status"></div>
+
+                <details class="slb-subsection">
+                    <summary>Tag prompt</summary>
+                    <label>System prompt</label>
+                    <textarea class="text_pole" rows="3" data-setting="tagSystemPrompt"></textarea>
+                    <label>Prompt</label>
+                    <small>{{entries}} is the entries, {{topics}} the topics already used in the book.</small>
+                    <textarea class="text_pole" rows="12" data-setting="tagPrompt"></textarea>
+                    <div class="slb-buttons">
+                        <button id="slb_reset_tag_prompt" class="menu_button"><i class="fa-solid fa-arrow-rotate-left"></i> Reset prompts</button>
+                    </div>
+                </details>
+            </details>
+
+        </div>
+    </div>
+</div>
